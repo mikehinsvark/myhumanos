@@ -39,6 +39,24 @@
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('DOMContentLoaded', function () {
     syncControl(false);
+    /* Add a separate light-mode eyebrow lane after the application renders.
+       Original hero copy and the film remain intact; dark mode hides the lane. */
+    function syncHeroBand() {
+      var hero = document.getElementById('hero');
+      if (!hero || hero.querySelector('.humanos-hero-band')) return;
+      var eyebrow = hero.querySelector('[data-loc="client/src/components/HeroSection.tsx:65"]');
+      if (!eyebrow) return;
+      var band = document.createElement('div');
+      band.className = 'humanos-hero-band';
+      var inner = document.createElement('div');
+      inner.className = 'humanos-hero-band__inner';
+      inner.textContent = eyebrow.textContent.trim();
+      band.appendChild(inner);
+      hero.insertBefore(band, hero.firstChild);
+    }
+    syncHeroBand();
+    var app = document.getElementById('root');
+    if (app) new MutationObserver(syncHeroBand).observe(app, { childList: true, subtree: true });
     var button = document.getElementById('humanosThemeToggle');
     if (button) button.addEventListener('click', function () {
       apply(current === 'dark' ? 'light' : 'dark', true, true);

@@ -1,4 +1,4 @@
-/* HumanOS viewing themes: all original styles remain the dark-mode source of truth. */
+/* HumanOS viewing themes: original compiled styles remain the dark-mode source of truth. */
 :root { --humanos-theme-rail-height: 42px; }
 html[data-theme] { scroll-padding-top: 108px; }
 html[data-theme] body { padding-top: var(--humanos-theme-rail-height); }
@@ -28,6 +28,7 @@ html[data-theme] body { padding-top: var(--humanos-theme-rail-height); }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
+.humanos-hero-band { display: none; }
 /* Reserve a clear top lane when the existing study dialog is open. */
 html[data-theme] .hios-portal-overlay { padding-top: calc(32px + var(--humanos-theme-rail-height)); }
 html[data-theme] .hios-portal-box { max-height: calc(100vh - 64px - var(--humanos-theme-rail-height)); }
@@ -36,124 +37,220 @@ html[data-theme] .hios-portal-box { max-height: calc(100vh - 64px - var(--humano
   html[data-theme] .hios-portal-overlay { padding-top: calc(12px + var(--humanos-theme-rail-height)); }
   html[data-theme] .hios-portal-box { max-height: calc(100vh - 24px - var(--humanos-theme-rail-height)); }
 }
-/* Reading palette, inherited by the application and standalone study portal. */
+/* Saturated reading palette. Accent inks remain readable against their tint surfaces. */
 html[data-theme="light"] {
   color-scheme: light;
-  --bg-deep: #f3f7fc; --bg-card: #fff; --bg-card2: #edf4fa;
-  --teal: #007b83; --teal-soft: #007b83; --gold: #946100;
-  --purple: #7340b0; --blue: #235daf; --coral: #b93845; --green: #26714c;
-  --txt: #102b48; --txt-2: #49617c; --txt-dim: #49617c; --line: #cbdfe8;
-  --background: #f3f7fc; --foreground: #102b48;
+  --bg-deep: #f2f7fc; --bg-card: #fff; --bg-card2: #e6eff8;
+  --teal: #006c75; --teal-soft: #006c75; --gold: #865700;
+  --purple: #6230a1; --blue: #2058a2; --coral: #a72d43; --green: #216544;
+  --txt: #102b48; --txt-2: #3e526d; --txt-dim: #3e526d; --line: #adc9dc;
+  --background: #f2f7fc; --foreground: #102b48;
   --card: #fff; --card-foreground: #102b48;
   --popover: #fff; --popover-foreground: #102b48;
-  --primary: #007b83; --primary-foreground: #fff;
-  --secondary: #e9f2f8; --secondary-foreground: #102b48;
-  --muted: #edf4fa; --muted-foreground: #49617c;
-  --accent: #e4f3f1; --accent-foreground: #102b48;
-  --destructive: #b93845; --destructive-foreground: #fff;
-  --border: #cbdfe8; --input: #a6bccd; --ring: #007b83;
-  --sidebar: #f3f7fc; --sidebar-foreground: #102b48;
-  --sidebar-primary: #007b83; --sidebar-primary-foreground: #fff;
-  --sidebar-accent: #e4f3f1; --sidebar-accent-foreground: #102b48;
-  --sidebar-border: #cbdfe8; --sidebar-ring: #007b83;
-  background: #f3f7fc !important;
+  --primary: #006c75; --primary-foreground: #fff;
+  --secondary: #e6eff8; --secondary-foreground: #102b48;
+  --muted: #e6eff8; --muted-foreground: #3e526d;
+  --accent: #d6f3ef; --accent-foreground: #102b48;
+  --destructive: #a72d43; --destructive-foreground: #fff;
+  --border: #adc9dc; --input: #7b9cb6; --ring: #006c75;
+  --sidebar: #f2f7fc; --sidebar-foreground: #102b48;
+  --sidebar-primary: #006c75; --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #d6f3ef; --sidebar-accent-foreground: #102b48;
+  --sidebar-border: #adc9dc; --sidebar-ring: #006c75;
+  --humanos-card-tone: #006c75; --humanos-card-tint: #d3f4ed;
+  background: #e6eef7 !important;
 }
 html[data-theme="light"] body {
-  color: #102b48; background: radial-gradient(ellipse at 50% 0%, #e5f2f8, #f3f7fc 45%, #f3f7fc) !important;
+  color: #102b48;
+  background: radial-gradient(ellipse at 12% 12%, #d9f2f5, transparent 55%), radial-gradient(ellipse at 95% 65%, #e7ddfa, transparent 65%), #e6eef7 !important;
 }
-html[data-theme="light"] body::before { opacity: .12; }
+html[data-theme="light"] body::before { opacity: .2; }
 html[data-theme="light"] #root {
-  color: #102b48; background: #f3f7fc !important; border-color: #cbdfe8;
-  box-shadow: 0 0 0 1px #e0e9f3, 0 0 100px rgba(35,93,175,.09);
+  color: #102b48; background: #f2f7fc !important; border-color: #adc9dc;
+  box-shadow: 0 0 0 1px #adc9dc, 0 0 70px rgba(32,88,162,.11);
 }
-html[data-theme="light"] .humanos-theme-rail { color: #49617c; background: #fff; border-color: #cbdfe8; }
-html[data-theme="light"] .humanos-theme-toggle { color: #102b48; background: #edf4fa; border-color: #a6bccd; }
-html[data-theme="light"] .humanos-theme-toggle:hover { background: #e0f1ef; border-color: #007b83; }
-html[data-theme="light"] .humanos-theme-toggle:focus-visible { outline-color: #235daf; }
-html[data-theme="light"] #root header,
-html[data-theme="light"] #root footer { background: rgba(255,255,255,.97) !important; }
-html[data-theme="light"] #root header [style*="background: var(--bg-deep)"] { background: #fff !important; }
-html[data-theme="light"] #root .glow-teal:not(#hero *) { text-shadow: none; }
-/* Inline legacy colors, only outside the preserved dark hero and video artwork. */
-html[data-theme="light"] #root [style*="color: rgb(232, 244, 241)"]:not(#hero *),
-html[data-theme="light"] #root [style*="color: #e8f4f1"]:not(#hero *) { color: #102b48 !important; }
-html[data-theme="light"] #root [style*="color: rgb(4, 36, 29)"]:not(#hero *) { color: #fff !important; }
-html[data-theme="light"] #root [style*="color: rgba(127, 181, 168"]:not(#hero *) { color: #49617c !important; }
+/* Keep every navigation header dark, including dropdown and expanded mobile menu. */
+html[data-theme="light"] .humanos-theme-rail { color: #c9deee; background: #071525; border-color: #28455e; }
+html[data-theme="light"] .humanos-theme-toggle { color: #f3f8ff; background: #143049; border-color: #52768e; }
+html[data-theme="light"] .humanos-theme-toggle:hover { background: #1b4057; border-color: #60e5df; }
+html[data-theme="light"] #root header {
+  top: var(--humanos-theme-rail-height);
+  color-scheme: dark; background: #071525 !important; border-color: #294d65 !important;
+  --bg-deep: #071525; --bg-card: #10263d; --bg-card2: #16334c;
+  --teal: #65e6df; --teal-soft: #65e6df; --gold: #ffd264;
+  --txt: #f3f8ff; --txt-2: #d5e5f4; --txt-dim: #adc8db; --line: #294d65;
+  box-shadow: 0 8px 24px rgba(7,21,37,.13);
+}
+html[data-theme="light"] #root header :is(nav a, nav button) { color: #d5e5f4; }
+html[data-theme="light"] #root header :is(a, button):hover { color: #65e6df; }
+html[data-theme="light"] #root header :is(a, button):focus-visible { outline: 3px solid #ffd264; outline-offset: 3px; }
+html[data-theme="light"] #root header [style*="background: var(--bg-deep)"] { background: #10263d !important; }
+/* Remap legacy text colors only in reading content, never within navigation or the film. */
+html[data-theme="light"] #root [style*="color: rgb(232, 244, 241)"]:not(header *):not(#hios-feature-film *),
+html[data-theme="light"] #root [style*="color: #e8f4f1"]:not(header *):not(#hios-feature-film *) { color: #102b48 !important; }
+html[data-theme="light"] #root [style*="color: rgb(4, 36, 29)"]:not(header *) { color: #fff !important; }
+html[data-theme="light"] #root [style*="color: rgba(127, 181, 168"]:not(header *) { color: #3e526d !important; }
 html[data-theme="light"] #root [style*="background: rgb(6, 16, 31)"] { background: #fff !important; }
-html[data-theme="light"] #root [style*="background: rgba(5, 13, 26"]:not(#hero *),
-html[data-theme="light"] #root [style*="background: rgba(11, 22, 40"]:not(#hero *) { background: #fff !important; }
-/* Original accent colors become deeper, readable inks; tinted borders remain soft. */
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(0, 212, 170)"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#00d4aa"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#10b981"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#14b8a6"]:not(#hero *) { color: #007b83 !important; }
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(240, 168, 50)"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#f59e0b"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#f97316"]:not(#hero *) { color: #946100 !important; }
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(124, 111, 247)"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#a78bfa"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#8b5cf6"]:not(#hero *) { color: #7340b0 !important; }
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(77, 166, 255)"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#3b82f6"]:not(#hero *) { color: #235daf !important; }
-html[data-theme="light"] #root [style*="color: rgb(86, 227, 159)"]:not(#hero *) { color: #26714c !important; }
-html[data-theme="light"] #root [style*="color: rgb(255, 107, 107)"]:not(#hero *),
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#ec4899"]:not(#hero *) { color: #b93845 !important; }
-html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#7fb5a8"]:not(#hero *) { color: #49617c !important; }
-/* Keep the original cinema, including its original inherited tokens. */
+html[data-theme="light"] #root [style*="background: rgba(5, 13, 26"]:not(header):not(footer),
+html[data-theme="light"] #root [style*="background: rgba(11, 22, 40"]:not(header *) { background: #fff !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(0, 212, 170)"]:not(header *),
+html[data-theme="light"] :is(#root, #hiosPortal) :is([style*="color:#00d4aa"], [style*="color:#10b981"], [style*="color:#14b8a6"]) { color: #006c75 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(240, 168, 50)"]:not(header *),
+html[data-theme="light"] :is(#root, #hiosPortal) :is([style*="color:#f59e0b"], [style*="color:#f97316"]) { color: #865700 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(124, 111, 247)"]:not(header *),
+html[data-theme="light"] :is(#root, #hiosPortal) :is([style*="color:#a78bfa"], [style*="color:#8b5cf6"]) { color: #6230a1 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(77, 166, 255)"]:not(header *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#3b82f6"] { color: #2058a2 !important; }
+html[data-theme="light"] #root [style*="color: rgb(86, 227, 159)"] { color: #216544 !important; }
+html[data-theme="light"] #root [style*="color: rgb(255, 107, 107)"],
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#ec4899"] { color: #a72d43 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#7fb5a8"] { color: #3e526d !important; }
+html[data-theme="light"] #root header [style*="color: rgb(232, 244, 241)"] { color: #f3f8ff !important; }
+html[data-theme="light"] #root header .btn-press { color: #071525 !important; background: #65e6df !important; }
+html[data-theme="light"] #root header [data-loc="client/src/components/Navbar.tsx:56"] { color: #65e6df !important; }
+html[data-theme="light"] #root header [data-loc="client/src/components/Navbar.tsx:56"][style*="rgb(240, 168, 50)"] { color: #ffd264 !important; }
+/* Keep the legacy resource links and educational disclaimer above the new footer. */
+html[data-theme="light"] #root footer { background: #e6eff8 !important; border-color: #adc9dc !important; }
+html[data-theme="light"] #root .glow-teal { text-shadow: none; }
+/* The first 96px of the hero are a dedicated navy eyebrow band. No text crosses the boundary. */
 html[data-theme="light"] #hero {
-  color-scheme: dark; color: #e8f4f1; background: #020812;
-  --bg-deep: #050d1a; --bg-card: #0b1628; --bg-card2: #0e1e35;
-  --teal: #00d4aa; --teal-soft: #56e3c4; --gold: #f0a832;
-  --purple: #7c6ff7; --blue: #4da6ff; --coral: #ff6b6b; --green: #56e39f;
-  --txt: #e8f4f1; --txt-2: #7fb5a8; --txt-dim: #4a7a6e; --line: #00d4aa26;
+  color: #102b48;
+  background: radial-gradient(ellipse at 100% 65%, #d7f1f2, transparent 62%), radial-gradient(ellipse at 0% 95%, #e5ddf7, transparent 62%), #f2f7fc;
 }
-/* Film takeaways: white reading cards and pastel edge illumination. */
+html[data-theme="light"] #hero > .absolute { display: none; }
+html[data-theme="light"] .humanos-hero-band {
+  position: relative; display: flex; align-items: center; min-height: 96px;
+  color: #f3f8ff; background: #071525; border-bottom: 2px solid #329aa5;
+}
+html[data-theme="light"] .humanos-hero-band__inner {
+  width: min(100%, 1240px); margin-inline: auto; padding: 20px 32px;
+  font: 700 11px/1.7 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: .18em; text-transform: uppercase; color: #65e6df;
+}
+html[data-theme="light"] .humanos-hero-band__inner::before {
+  content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 12px;
+  border-radius: 50%; background: #ffd264; box-shadow: 0 0 14px rgba(255,210,100,.28);
+}
+html[data-theme="light"] #hero [data-loc="client/src/components/HeroSection.tsx:65"] { display: none; }
+html[data-theme="light"] #hero > div:has(#hios-feature-film) { padding-top: 28px !important; padding-bottom: 28px !important; }
+html[data-theme="light"] #hero :is(a.btn-press, .hios-original-film-btn) { box-shadow: 0 6px 18px rgba(0,108,117,.12) !important; }
+html[data-theme="light"] #hero a[style*="background: none"] { background: #fff !important; border-color: currentColor !important; }
+html[data-theme="light"] .hios-original-film-btn { color: #6230a1; border-color: #9270c1; background: #ede0ff; }
+html[data-theme="light"] .hios-original-film-btn:hover { color: #50248c; background: #e5d3fc; }
+html[data-theme="light"] #hero [data-loc="client/src/components/HeroSection.tsx:101"] {
+  background: linear-gradient(110deg, #d0efe9, #e9f4f7) !important; border-left-color: #006c75 !important;
+}
+/* Video artwork remains cinematic, with its original white/cyan/gold controls. */
+html[data-theme="light"] #hios-feature-film {
+  color-scheme: dark; color: #e8f4f1;
+  --teal: #00d4aa; --gold: #f0a832; --txt: #e8f4f1; --txt-2: #7fb5a8;
+}
+html[data-theme="light"] .hios-feature-frame { box-shadow: 0 18px 38px rgba(16,43,72,.22), 0 0 20px rgba(0,108,117,.1); }
+/* Shared tone assignment for compiled module cards, trainer cards, and study chapters. */
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"][style*="rgb(240, 168, 50)"],
+html[data-theme="light"] :is(#hios-acc-02, #hios-acc-08, .hios-tone-gold) { --humanos-card-tone: #865700; --humanos-card-tint: #ffebbd; }
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"][style*="rgb(124, 111, 247)"],
+html[data-theme="light"] :is(#hios-acc-03, #hios-acc-06, .hios-tone-violet) { --humanos-card-tone: #6230a1; --humanos-card-tint: #e9d8fc; }
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"][style*="rgb(77, 166, 255)"],
+html[data-theme="light"] :is(#hios-acc-04, .hios-tone-white) { --humanos-card-tone: #2058a2; --humanos-card-tint: #d5e6ff; }
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"][style*="rgb(86, 227, 159)"],
+html[data-theme="light"] #hios-acc-01 { --humanos-card-tone: #216544; --humanos-card-tint: #d1efdc; }
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"][style*="rgb(255, 107, 107)"],
+html[data-theme="light"] :is(#hios-acc-07, .hios-tone-coral) { --humanos-card-tone: #a72d43; --humanos-card-tint: #fbdde1; }
+html[data-theme="light"] .hios-tone-cyan { --humanos-card-tone: #006c75; --humanos-card-tint: #caf2f4; }
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"] {
+  background: linear-gradient(145deg, var(--humanos-card-tint), color-mix(in srgb, var(--humanos-card-tint) 35%, #fff)) !important;
+  border-color: color-mix(in srgb, var(--humanos-card-tone) 45%, #fff) !important;
+  border-top: 3px solid var(--humanos-card-tone) !important;
+  box-shadow: 0 6px 20px rgba(16,43,72,.055), 0 0 20px color-mix(in srgb, var(--humanos-card-tone) 7%, transparent) !important;
+}
+html[data-theme="light"] #root [data-loc="client/src/components/Brand.tsx:65"]:hover {
+  border-color: var(--humanos-card-tone) !important;
+  box-shadow: 0 10px 24px rgba(16,43,72,.11), 0 0 24px color-mix(in srgb, var(--humanos-card-tone) 12%, transparent) !important;
+}
+html[data-theme="light"] #root [data-loc="client/src/pages/Home.tsx:48"] { background: #cdeef1 !important; border-color: #65aeb8 !important; }
+html[data-theme="light"] #root [data-loc="client/src/pages/Home.tsx:54"] { background: #e3f0f8 !important; border-color: #9fbdd6 !important; }
+html[data-theme="light"] #root [data-loc="client/src/pages/Home.tsx:54"]:last-child { background: #d1efdc !important; border-color: #7db291 !important; }
+html[data-theme="light"] #root [data-loc="client/src/pages/Home.tsx:52"]:nth-child(-n+3) > :last-child { background: #fbdde1 !important; border-color: #d99ca9 !important; }
+html[data-theme="light"] #root :is([data-loc="client/src/pages/Home.tsx:124"], [data-loc="client/src/pages/Home.tsx:164"]) {
+  background: linear-gradient(120deg, #d5f0ec, #edf7f9) !important; border-color: #88b9b8 !important;
+}
+html[data-theme="light"] #root :is([data-loc="client/src/pages/Home.tsx:124"], [data-loc="client/src/pages/Home.tsx:164"]):nth-child(2n) {
+  background: linear-gradient(120deg, #dde8fc, #f1f5fc) !important; border-color: #9baed6 !important;
+}
+html[data-theme="light"] #root [data-loc="client/src/pages/Home.tsx:184"] {
+  background: linear-gradient(130deg, #d0efe9, #e5dafa) !important; border-color: #619da9 !important;
+  box-shadow: 0 12px 36px rgba(16,43,72,.09) !important;
+}
+html[data-theme="light"] #hero [data-loc="client/src/components/HeroSection.tsx:155"] { background: #d3f4ed !important; }
+html[data-theme="light"] #hero [data-loc="client/src/components/HeroSection.tsx:155"]:nth-child(2) { background: #ffebbd !important; }
+html[data-theme="light"] #hero [data-loc="client/src/components/HeroSection.tsx:155"]:nth-child(3) { background: #d5e6ff !important; }
+html[data-theme="light"] #hero [data-loc="client/src/components/HeroSection.tsx:155"]:nth-child(4) { background: #e9d8fc !important; }
+/* Film takeaways retain their identities, with more visible tint and colored edges. */
 html[data-theme="light"] .hios-film-takeaways {
-  border-color: #cbdfe8;
-  background: radial-gradient(circle at 13% 7%, #dff4ef, transparent 35%), radial-gradient(circle at 88% 96%, #ede4f9, transparent 35%), #f3f7fc;
+  border-color: #91bbc7;
+  background: radial-gradient(circle at 13% 7%, #ccefe9, transparent 45%), radial-gradient(circle at 88% 96%, #e4d8f8, transparent 45%), #edf4fc;
 }
-html[data-theme="light"] .hios-film-takeaways::before { opacity: .12; }
+html[data-theme="light"] .hios-film-takeaways::before { opacity: .2; }
 html[data-theme="light"] :is(.hios-takeaways-copy h2, .hios-takeaway-card h3) { color: #102b48; }
-html[data-theme="light"] :is(.hios-takeaways-copy p, .hios-takeaway-card p, .hios-replay-film small) { color: #49617c; }
-html[data-theme="light"] :is(.hios-takeaways-kicker, .hios-takeaways-copy h2 em) { color: #007b83; text-shadow: none; }
-html[data-theme="light"] .hios-takeaways-kicker i { background: #007b83; box-shadow: 0 0 14px #bce9e2; }
-html[data-theme="light"] .hios-takeaway-card { --tone: #007b83; background: linear-gradient(155deg, color-mix(in srgb, var(--tone) 7%, #fff), #fff 65%); border-color: #d1e1eb; border-top-color: var(--tone); box-shadow: 0 6px 22px rgba(35,93,175,.05); }
-html[data-theme="light"] .hios-tone-coral { --tone: #b93845; }
-html[data-theme="light"] .hios-tone-gold { --tone: #946100; }
-html[data-theme="light"] .hios-tone-violet { --tone: #7340b0; }
-html[data-theme="light"] .hios-tone-white { --tone: #235daf; }
-html[data-theme="light"] .hios-takeaway-card:hover { border-color: var(--tone); box-shadow: 0 12px 30px rgba(35,93,175,.10), 0 0 24px color-mix(in srgb, var(--tone) 10%, transparent); }
+html[data-theme="light"] :is(.hios-takeaways-copy p, .hios-takeaway-card p, .hios-replay-film small) { color: #3e526d; }
+html[data-theme="light"] :is(.hios-takeaways-kicker, .hios-takeaways-copy h2 em) { color: #006c75; text-shadow: none; }
+html[data-theme="light"] .hios-takeaways-kicker i { background: #006c75; box-shadow: 0 0 14px #8ed1c9; }
+html[data-theme="light"] .hios-takeaway-card {
+  --tone: var(--humanos-card-tone);
+  background: linear-gradient(145deg, var(--humanos-card-tint), color-mix(in srgb, var(--humanos-card-tint) 35%, #fff));
+  border-color: color-mix(in srgb, var(--tone) 45%, #fff); border-top: 3px solid var(--tone);
+  box-shadow: 0 6px 20px rgba(16,43,72,.055);
+}
+html[data-theme="light"] .hios-takeaway-card:hover {
+  background: linear-gradient(145deg, var(--humanos-card-tint), color-mix(in srgb, var(--humanos-card-tint) 55%, #fff));
+  border-color: var(--tone); box-shadow: 0 12px 30px rgba(16,43,72,.10), 0 0 24px color-mix(in srgb, var(--tone) 10%, transparent);
+}
 html[data-theme="light"] .hios-takeaway-top span { color: var(--tone); }
-html[data-theme="light"] .hios-replay-film { color: #102b48; background: #fff; border-color: #95c6c6; box-shadow: 0 6px 22px rgba(35,93,175,.08); }
-html[data-theme="light"] .hios-perspective-rail { color: #49617c; background: #fff; border-color: #cbdfe8; }
-html[data-theme="light"] :is(.hios-perspective-rail i, .hios-perspective-rail strong) { color: #946100; }
-html[data-theme="light"] .hios-perspective-rail b { color: #007b83; }
-/* Full chapter accordion and all eleven study portal panels. */
-html[data-theme="light"] .hios-portal-overlay { background: rgba(16,43,72,.36); }
-html[data-theme="light"] .hios-portal-box { color: #102b48; background: #fff; border-color: #bfd8e3; box-shadow: 0 24px 80px rgba(16,43,72,.23), 0 0 48px rgba(0,123,131,.08); }
-html[data-theme="light"] :is(.hios-portal-header, .hios-portal-nav, .hios-accordion-head, .hios-acc-body) { border-color: #d9e6ef; }
-html[data-theme="light"] .hios-portal-nav { background: #f3f7fc; }
-html[data-theme="light"] :is(.hios-portal-title, .hios-panel-title, .hios-nav-title, .hios-acc-title, .hios-li strong, .hios-p strong) { color: #102b48; }
-html[data-theme="light"] :is(.hios-portal-subtitle, .hios-nav-sub, .hios-accordion-subtitle, .hios-p, .hios-li) { color: #49617c; }
-html[data-theme="light"] :is(.hios-portal-badge, .hios-portal-nav-label, .hios-accordion-title, .hios-acc-chevron, .hios-h4, .hios-takeaway strong) { color: #007b83; }
-html[data-theme="light"] .hios-portal-badge { background: #e4f3f1; border-color: #95c6c6; }
-html[data-theme="light"] .hios-portal-close { color: #102b48; background: #edf4fa; border-color: #a6bccd; }
-html[data-theme="light"] .hios-portal-close:hover { background: #e0f1ef; }
-html[data-theme="light"] .hios-nav-item:hover { background: #e9f4f3; }
-html[data-theme="light"] .hios-nav-item.active { background: #dff1ef; border-left-color: #007b83; }
-html[data-theme="light"] .hios-acc-card { background: #fff; border-color: #cbdfe8; box-shadow: 0 4px 18px rgba(35,93,175,.035); }
-html[data-theme="light"] :is(.hios-acc-card:hover, .hios-acc-card.open) { border-color: #6baaae; }
-html[data-theme="light"] :is(.hios-panel-tagline, .hios-acc-tagline-full) { color: #007078; background: #eaf5f3; border-left-color: #007b83; }
-html[data-theme="light"] :is(.hios-accordion-openall, .hios-acc-study-btn) { color: #007078; background: #eaf5f3; border-color: #95c6c6; }
-html[data-theme="light"] :is(.hios-accordion-openall:hover, .hios-acc-study-btn:hover) { background: #dff1ef; border-color: #007b83; }
-html[data-theme="light"] .hios-li::before { background: #007b83; }
-html[data-theme="light"] .hios-takeaway { color: #102b48; background: linear-gradient(135deg, #eaf6f3, #f2edf9); border-color: #bfd8e3; }
-html[data-theme="light"] .hios-study-btn-float { color: #007078; background: rgba(255,255,255,.96); border-color: #95c6c6; box-shadow: 0 4px 24px rgba(35,93,175,.13); }
-html[data-theme="light"] :is(.hios-portal-box, .hios-acc-card) :is(button, a):focus-visible { outline: 3px solid #235daf; outline-offset: 2px; }
-html[data-theme="light"] ::-webkit-scrollbar-track { background: #edf4fa; }
-html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #8eb8bb; }
-html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #007b83; }
-/* Individual module routes retain their neural artwork under a pale reading veil. */
+html[data-theme="light"] .hios-replay-film { color: #102b48; background: #d3f4ed; border-color: #639f9e; box-shadow: 0 6px 22px rgba(16,43,72,.08); }
+html[data-theme="light"] .hios-perspective-rail { color: #3e526d; background: #e2eef7; border-color: #98b6ca; }
+html[data-theme="light"] :is(.hios-perspective-rail i, .hios-perspective-rail strong) { color: #865700; }
+html[data-theme="light"] .hios-perspective-rail b { color: #006c75; }
+/* Full chapter accordion and all eleven study panels. Dialog header stays navy. */
+html[data-theme="light"] .hios-portal-overlay { background: rgba(16,43,72,.42); }
+html[data-theme="light"] .hios-portal-box { color: #102b48; background: #f7faff; border-color: #7cabbc; box-shadow: 0 24px 80px rgba(16,43,72,.23), 0 0 36px rgba(0,108,117,.09); }
+html[data-theme="light"] :is(.hios-portal-nav, .hios-accordion-head, .hios-acc-body) { border-color: #adc9dc; }
+html[data-theme="light"] .hios-portal-header { background: #071525; border-color: #294d65; }
+html[data-theme="light"] .hios-portal-title { color: #f3f8ff; }
+html[data-theme="light"] .hios-portal-subtitle { color: #c9deee; }
+html[data-theme="light"] .hios-portal-nav { background: #e3eef8; }
+html[data-theme="light"] :is(.hios-panel-title, .hios-nav-title, .hios-acc-title, .hios-li strong, .hios-p strong) { color: #102b48; }
+html[data-theme="light"] :is(.hios-nav-sub, .hios-accordion-subtitle, .hios-p, .hios-li) { color: #3e526d; }
+html[data-theme="light"] :is(.hios-portal-nav-label, .hios-accordion-title, .hios-acc-chevron, .hios-h4, .hios-takeaway strong) { color: #006c75; }
+html[data-theme="light"] .hios-portal-badge { color: #65e6df; background: #133848; border-color: #3b8d99; }
+html[data-theme="light"] .hios-portal-close { color: #f3f8ff; background: #143049; border-color: #52768e; }
+html[data-theme="light"] .hios-portal-close:hover { background: #1b4057; }
+html[data-theme="light"] .hios-nav-item:hover { background: #cfebe9; }
+html[data-theme="light"] .hios-nav-item.active { background: #bfe9e3; border-left-color: #006c75; }
+html[data-theme="light"] .hios-acc-card {
+  background: linear-gradient(120deg, var(--humanos-card-tint), color-mix(in srgb, var(--humanos-card-tint) 30%, #fff));
+  border-color: color-mix(in srgb, var(--humanos-card-tone) 40%, #fff);
+  border-left: 3px solid var(--humanos-card-tone); box-shadow: 0 4px 18px rgba(16,43,72,.04);
+}
+html[data-theme="light"] :is(.hios-acc-card:hover, .hios-acc-card.open) { border-color: var(--humanos-card-tone); }
+html[data-theme="light"] .hios-acc-body { background: #f7faff; }
+html[data-theme="light"] :is(.hios-panel-tagline, .hios-acc-tagline-full) { color: #006c75; background: #d9f0ec; border-left-color: #006c75; }
+html[data-theme="light"] :is(.hios-accordion-openall, .hios-acc-study-btn) { color: #006c75; background: #ccece8; border-color: #5c9f9e; }
+html[data-theme="light"] :is(.hios-accordion-openall:hover, .hios-acc-study-btn:hover) { background: #bfe4df; border-color: #006c75; }
+html[data-theme="light"] .hios-li::before { background: #006c75; }
+html[data-theme="light"] .hios-takeaway { color: #102b48; background: linear-gradient(135deg, #d4efe8, #e7dcf8); border-color: #86aebb; }
+html[data-theme="light"] .hios-study-btn-float { color: #006c75; background: #e2f5f1; border-color: #5c9f9e; box-shadow: 0 4px 24px rgba(16,43,72,.16); }
+html[data-theme="light"] :is(.hios-portal-box, .hios-acc-card) :is(button, a):focus-visible { outline: 3px solid #2058a2; outline-offset: 2px; }
+html[data-theme="light"] .hios-portal-header button:focus-visible { outline-color: #ffd264; }
+html[data-theme="light"] ::-webkit-scrollbar-track { background: #e6eff8; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #639f9e; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #006c75; }
+/* Module routes preserve their neural imagery beneath a pale reading veil. */
 html[data-theme="light"] #root section[data-loc*="ModulePage.tsx"][style*="background-image"] {
-  background-image: linear-gradient(180deg, rgba(243,247,252,.94), #f3f7fc 92%), url('/manus-storage/neural-bg_1ad075cd.png') !important;
+  background-image: linear-gradient(180deg, rgba(242,247,252,.94), #f2f7fc 92%), url('/manus-storage/neural-bg_1ad075cd.png') !important;
+}
+html[data-theme="light"] #root section[data-loc*="ModulePage.tsx"] > .absolute { opacity: .22; }
+@media (max-width: 640px) {
+  html[data-theme="light"] .humanos-hero-band__inner { padding-inline: 20px; font-size: 10px; letter-spacing: .13em; }
+  html[data-theme="light"] #hero > div:has(#hios-feature-film) { padding-top: 22px !important; padding-bottom: 22px !important; }
 }
