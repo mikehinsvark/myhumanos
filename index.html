@@ -3,6 +3,7 @@
 
   <head>
     <meta charset="UTF-8" />
+    <script src="assets/humanos-theme.js?v=20261212a"></script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
@@ -16,6 +17,7 @@
     <link rel="stylesheet" crossorigin href="assets/index-DnjEtf4P.css">
     <link rel="stylesheet" href="assets/humanos-hero-film.css?v=20260918b">
     <link rel="stylesheet" href="assets/humanos-video-takeaways.css?v=20260918c">
+    <link rel="stylesheet" href="assets/humanos-theme.css?v=20261212a">
     <link rel="preload" as="image" href="manus-storage/humanos-bigger-picture-poster.webp" fetchpriority="high">
   <meta property="og:type" content="website">
 			<meta property="og:url" content="https://myhumanos.pro/">
@@ -32,6 +34,17 @@
 			<meta name="twitter:image:height" content="720"><link rel="canonical" href="https://myhumanos.pro/" /></head>
 
   <body>
+    <div class="humanos-theme-rail" role="region" aria-label="Viewing preference">
+      <div class="humanos-theme-rail__inner">
+        <span class="humanos-theme-rail__caption">Viewing mode</span>
+        <button id="humanosThemeToggle" class="humanos-theme-toggle" type="button" aria-label="Switch to light viewing mode" title="Switch to light viewing mode">
+          <svg data-theme-sun aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg data-theme-moon aria-hidden="true" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.7 13a9 9 0 0 1-9.7-9.7A9 9 0 1 0 20.7 13Z"/></svg>
+          <span data-theme-label>Light</span>
+        </button>
+        <span id="humanosThemeStatus" class="humanos-theme-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
     <script id="manus-runtime">window.__MANUS_HOST_DEV__ = false;
 (function(){"use strict";var Mr={exports:{}},Kn={};/**
  * @license React

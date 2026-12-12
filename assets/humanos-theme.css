@@ -1,0 +1,159 @@
+/* HumanOS viewing themes: all original styles remain the dark-mode source of truth. */
+:root { --humanos-theme-rail-height: 42px; }
+html[data-theme] { scroll-padding-top: 108px; }
+html[data-theme] body { padding-top: var(--humanos-theme-rail-height); }
+.humanos-theme-rail {
+  position: fixed; inset: 0 0 auto; height: var(--humanos-theme-rail-height);
+  z-index: 2147483600; display: flex; align-items: center;
+  background: #071526; border-bottom: 1px solid #244359; color: #c8ddd8;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.humanos-theme-rail__inner {
+  width: min(100%, 1240px); margin-inline: auto; padding-inline: 20px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+}
+.humanos-theme-rail__caption { font-size: 11px; letter-spacing: .04em; }
+.humanos-theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 32px; min-width: 84px; padding: 4px 12px; border-radius: 999px;
+  color: #e8f4f1; background: #102b3e; border: 1px solid #4b756e;
+  font: 700 12px/1.2 'DM Sans', system-ui, sans-serif; cursor: pointer;
+  touch-action: manipulation;
+}
+.humanos-theme-toggle:hover { background: #183e4d; border-color: #56e3c4; }
+.humanos-theme-toggle:focus-visible { outline: 3px solid #ffd264; outline-offset: 2px; }
+.humanos-theme-toggle svg { width: 16px; height: 16px; flex-shrink: 0; }
+.humanos-theme-toggle svg[hidden] { display: none; }
+.humanos-theme-status {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+/* Reserve a clear top lane when the existing study dialog is open. */
+html[data-theme] .hios-portal-overlay { padding-top: calc(32px + var(--humanos-theme-rail-height)); }
+html[data-theme] .hios-portal-box { max-height: calc(100vh - 64px - var(--humanos-theme-rail-height)); }
+@media (max-width: 640px) {
+  .humanos-theme-rail__inner { padding-inline: 12px; }
+  html[data-theme] .hios-portal-overlay { padding-top: calc(12px + var(--humanos-theme-rail-height)); }
+  html[data-theme] .hios-portal-box { max-height: calc(100vh - 24px - var(--humanos-theme-rail-height)); }
+}
+/* Reading palette, inherited by the application and standalone study portal. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-deep: #f3f7fc; --bg-card: #fff; --bg-card2: #edf4fa;
+  --teal: #007b83; --teal-soft: #007b83; --gold: #946100;
+  --purple: #7340b0; --blue: #235daf; --coral: #b93845; --green: #26714c;
+  --txt: #102b48; --txt-2: #49617c; --txt-dim: #49617c; --line: #cbdfe8;
+  --background: #f3f7fc; --foreground: #102b48;
+  --card: #fff; --card-foreground: #102b48;
+  --popover: #fff; --popover-foreground: #102b48;
+  --primary: #007b83; --primary-foreground: #fff;
+  --secondary: #e9f2f8; --secondary-foreground: #102b48;
+  --muted: #edf4fa; --muted-foreground: #49617c;
+  --accent: #e4f3f1; --accent-foreground: #102b48;
+  --destructive: #b93845; --destructive-foreground: #fff;
+  --border: #cbdfe8; --input: #a6bccd; --ring: #007b83;
+  --sidebar: #f3f7fc; --sidebar-foreground: #102b48;
+  --sidebar-primary: #007b83; --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #e4f3f1; --sidebar-accent-foreground: #102b48;
+  --sidebar-border: #cbdfe8; --sidebar-ring: #007b83;
+  background: #f3f7fc !important;
+}
+html[data-theme="light"] body {
+  color: #102b48; background: radial-gradient(ellipse at 50% 0%, #e5f2f8, #f3f7fc 45%, #f3f7fc) !important;
+}
+html[data-theme="light"] body::before { opacity: .12; }
+html[data-theme="light"] #root {
+  color: #102b48; background: #f3f7fc !important; border-color: #cbdfe8;
+  box-shadow: 0 0 0 1px #e0e9f3, 0 0 100px rgba(35,93,175,.09);
+}
+html[data-theme="light"] .humanos-theme-rail { color: #49617c; background: #fff; border-color: #cbdfe8; }
+html[data-theme="light"] .humanos-theme-toggle { color: #102b48; background: #edf4fa; border-color: #a6bccd; }
+html[data-theme="light"] .humanos-theme-toggle:hover { background: #e0f1ef; border-color: #007b83; }
+html[data-theme="light"] .humanos-theme-toggle:focus-visible { outline-color: #235daf; }
+html[data-theme="light"] #root header,
+html[data-theme="light"] #root footer { background: rgba(255,255,255,.97) !important; }
+html[data-theme="light"] #root header [style*="background: var(--bg-deep)"] { background: #fff !important; }
+html[data-theme="light"] #root .glow-teal:not(#hero *) { text-shadow: none; }
+/* Inline legacy colors, only outside the preserved dark hero and video artwork. */
+html[data-theme="light"] #root [style*="color: rgb(232, 244, 241)"]:not(#hero *),
+html[data-theme="light"] #root [style*="color: #e8f4f1"]:not(#hero *) { color: #102b48 !important; }
+html[data-theme="light"] #root [style*="color: rgb(4, 36, 29)"]:not(#hero *) { color: #fff !important; }
+html[data-theme="light"] #root [style*="color: rgba(127, 181, 168"]:not(#hero *) { color: #49617c !important; }
+html[data-theme="light"] #root [style*="background: rgb(6, 16, 31)"] { background: #fff !important; }
+html[data-theme="light"] #root [style*="background: rgba(5, 13, 26"]:not(#hero *),
+html[data-theme="light"] #root [style*="background: rgba(11, 22, 40"]:not(#hero *) { background: #fff !important; }
+/* Original accent colors become deeper, readable inks; tinted borders remain soft. */
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(0, 212, 170)"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#00d4aa"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#10b981"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#14b8a6"]:not(#hero *) { color: #007b83 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(240, 168, 50)"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#f59e0b"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#f97316"]:not(#hero *) { color: #946100 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(124, 111, 247)"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#a78bfa"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#8b5cf6"]:not(#hero *) { color: #7340b0 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color: rgb(77, 166, 255)"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#3b82f6"]:not(#hero *) { color: #235daf !important; }
+html[data-theme="light"] #root [style*="color: rgb(86, 227, 159)"]:not(#hero *) { color: #26714c !important; }
+html[data-theme="light"] #root [style*="color: rgb(255, 107, 107)"]:not(#hero *),
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#ec4899"]:not(#hero *) { color: #b93845 !important; }
+html[data-theme="light"] :is(#root, #hiosPortal) [style*="color:#7fb5a8"]:not(#hero *) { color: #49617c !important; }
+/* Keep the original cinema, including its original inherited tokens. */
+html[data-theme="light"] #hero {
+  color-scheme: dark; color: #e8f4f1; background: #020812;
+  --bg-deep: #050d1a; --bg-card: #0b1628; --bg-card2: #0e1e35;
+  --teal: #00d4aa; --teal-soft: #56e3c4; --gold: #f0a832;
+  --purple: #7c6ff7; --blue: #4da6ff; --coral: #ff6b6b; --green: #56e39f;
+  --txt: #e8f4f1; --txt-2: #7fb5a8; --txt-dim: #4a7a6e; --line: #00d4aa26;
+}
+/* Film takeaways: white reading cards and pastel edge illumination. */
+html[data-theme="light"] .hios-film-takeaways {
+  border-color: #cbdfe8;
+  background: radial-gradient(circle at 13% 7%, #dff4ef, transparent 35%), radial-gradient(circle at 88% 96%, #ede4f9, transparent 35%), #f3f7fc;
+}
+html[data-theme="light"] .hios-film-takeaways::before { opacity: .12; }
+html[data-theme="light"] :is(.hios-takeaways-copy h2, .hios-takeaway-card h3) { color: #102b48; }
+html[data-theme="light"] :is(.hios-takeaways-copy p, .hios-takeaway-card p, .hios-replay-film small) { color: #49617c; }
+html[data-theme="light"] :is(.hios-takeaways-kicker, .hios-takeaways-copy h2 em) { color: #007b83; text-shadow: none; }
+html[data-theme="light"] .hios-takeaways-kicker i { background: #007b83; box-shadow: 0 0 14px #bce9e2; }
+html[data-theme="light"] .hios-takeaway-card { --tone: #007b83; background: linear-gradient(155deg, color-mix(in srgb, var(--tone) 7%, #fff), #fff 65%); border-color: #d1e1eb; border-top-color: var(--tone); box-shadow: 0 6px 22px rgba(35,93,175,.05); }
+html[data-theme="light"] .hios-tone-coral { --tone: #b93845; }
+html[data-theme="light"] .hios-tone-gold { --tone: #946100; }
+html[data-theme="light"] .hios-tone-violet { --tone: #7340b0; }
+html[data-theme="light"] .hios-tone-white { --tone: #235daf; }
+html[data-theme="light"] .hios-takeaway-card:hover { border-color: var(--tone); box-shadow: 0 12px 30px rgba(35,93,175,.10), 0 0 24px color-mix(in srgb, var(--tone) 10%, transparent); }
+html[data-theme="light"] .hios-takeaway-top span { color: var(--tone); }
+html[data-theme="light"] .hios-replay-film { color: #102b48; background: #fff; border-color: #95c6c6; box-shadow: 0 6px 22px rgba(35,93,175,.08); }
+html[data-theme="light"] .hios-perspective-rail { color: #49617c; background: #fff; border-color: #cbdfe8; }
+html[data-theme="light"] :is(.hios-perspective-rail i, .hios-perspective-rail strong) { color: #946100; }
+html[data-theme="light"] .hios-perspective-rail b { color: #007b83; }
+/* Full chapter accordion and all eleven study portal panels. */
+html[data-theme="light"] .hios-portal-overlay { background: rgba(16,43,72,.36); }
+html[data-theme="light"] .hios-portal-box { color: #102b48; background: #fff; border-color: #bfd8e3; box-shadow: 0 24px 80px rgba(16,43,72,.23), 0 0 48px rgba(0,123,131,.08); }
+html[data-theme="light"] :is(.hios-portal-header, .hios-portal-nav, .hios-accordion-head, .hios-acc-body) { border-color: #d9e6ef; }
+html[data-theme="light"] .hios-portal-nav { background: #f3f7fc; }
+html[data-theme="light"] :is(.hios-portal-title, .hios-panel-title, .hios-nav-title, .hios-acc-title, .hios-li strong, .hios-p strong) { color: #102b48; }
+html[data-theme="light"] :is(.hios-portal-subtitle, .hios-nav-sub, .hios-accordion-subtitle, .hios-p, .hios-li) { color: #49617c; }
+html[data-theme="light"] :is(.hios-portal-badge, .hios-portal-nav-label, .hios-accordion-title, .hios-acc-chevron, .hios-h4, .hios-takeaway strong) { color: #007b83; }
+html[data-theme="light"] .hios-portal-badge { background: #e4f3f1; border-color: #95c6c6; }
+html[data-theme="light"] .hios-portal-close { color: #102b48; background: #edf4fa; border-color: #a6bccd; }
+html[data-theme="light"] .hios-portal-close:hover { background: #e0f1ef; }
+html[data-theme="light"] .hios-nav-item:hover { background: #e9f4f3; }
+html[data-theme="light"] .hios-nav-item.active { background: #dff1ef; border-left-color: #007b83; }
+html[data-theme="light"] .hios-acc-card { background: #fff; border-color: #cbdfe8; box-shadow: 0 4px 18px rgba(35,93,175,.035); }
+html[data-theme="light"] :is(.hios-acc-card:hover, .hios-acc-card.open) { border-color: #6baaae; }
+html[data-theme="light"] :is(.hios-panel-tagline, .hios-acc-tagline-full) { color: #007078; background: #eaf5f3; border-left-color: #007b83; }
+html[data-theme="light"] :is(.hios-accordion-openall, .hios-acc-study-btn) { color: #007078; background: #eaf5f3; border-color: #95c6c6; }
+html[data-theme="light"] :is(.hios-accordion-openall:hover, .hios-acc-study-btn:hover) { background: #dff1ef; border-color: #007b83; }
+html[data-theme="light"] .hios-li::before { background: #007b83; }
+html[data-theme="light"] .hios-takeaway { color: #102b48; background: linear-gradient(135deg, #eaf6f3, #f2edf9); border-color: #bfd8e3; }
+html[data-theme="light"] .hios-study-btn-float { color: #007078; background: rgba(255,255,255,.96); border-color: #95c6c6; box-shadow: 0 4px 24px rgba(35,93,175,.13); }
+html[data-theme="light"] :is(.hios-portal-box, .hios-acc-card) :is(button, a):focus-visible { outline: 3px solid #235daf; outline-offset: 2px; }
+html[data-theme="light"] ::-webkit-scrollbar-track { background: #edf4fa; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #8eb8bb; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #007b83; }
+/* Individual module routes retain their neural artwork under a pale reading veil. */
+html[data-theme="light"] #root section[data-loc*="ModulePage.tsx"][style*="background-image"] {
+  background-image: linear-gradient(180deg, rgba(243,247,252,.94), #f3f7fc 92%), url('/manus-storage/neural-bg_1ad075cd.png') !important;
+}
