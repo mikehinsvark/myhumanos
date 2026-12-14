@@ -25,18 +25,25 @@ function nearest(t){
 const reduced=()=>document.documentElement.classList.contains('motion-off');
 let active=0,t=0,moving=null,held=null,rig,loading,stride=0;
 let tiltX=0,tiltY=0,offsetX=0,offsetY=0,frame=0,previous=0;
-let visible=true,auto=false,timer,pausedAt=null;
+// Each six-second leg includes time to read, followed by the walk.
+const STEP_MS=6000, WALK_MS=2500;
+let visible=false, blocked=true, paused=false, resumeMotion=reduced();
+let progressTile=null;
 const feet=s=>s.height.toLocaleString('en-US')+' ft';
 function prepare(){
   if(reduced()||loading) return;
-  loading=import('./mountaineer.js?v=87c1ef0452').then(m=>{rig=m.createWalker(hiker)}).catch(()=>{});
+  loading=import('./mountaineer.js?v=892c0216f6').then(m=>{rig=m.createWalker(hiker)}).catch(()=>{});
 }
 function label(){
+  const guided=!!moving?.guided;
   const [word,arrow]=start.children;
-  const instructions=auto ? ['Pause climb','Ⅱ'] : !climb.hasAttribute('data-show') ? ['Start the climb','↑'] :
-    pausedAt!==null ? ['Resume climb','↑'] : active===last ? ['Start over','↺'] : ['Next level','↑'];
+  const instructions=guided && !paused ? ['Pause climb','Ⅱ'] :
+    active===last ? [reduced()?'Start over':'Replay climb','↺'] :
+    reduced() ? ['Next level','↑'] : ['Resume climb','↑'];
   word.textContent=instructions[0];
   arrow.textContent=instructions[1];
+  // Announce manual selections only, so automatic changes never interrupt reading.
+  copy.setAttribute('aria-live',guided&&!paused?'off':'polite');
 }
 function describe(i) {
   active=i;
@@ -91,79 +98,92 @@ function pose(next,walk) {
   } else hiker.classList.remove('walking');
   camera();
 }
-function request() {
-  if(!frame && visible && !document.hidden && !climb.inert && !$('dialog[open]')) frame=requestAnimationFrame(tick);
+function request(){
+  if(!frame && !blocked)frame=requestAnimationFrame(tick);
 }
 function tick(now){
   frame=0;
-  const dt=Math.min(50,now-previous);
-  previous=now;
-  offsetX+=(tiltX-offsetX)*(1-Math.exp(-dt/155));
-  offsetY+=(tiltY-offsetY)*(1-Math.exp(-dt/155));
-  if(moving){
-    // Use real elapsed time so a lower frame rate cannot slow down the climb.
-    const u=clamp((now-moving.began)/moving.duration);
-    const p=.5-.5*Math.cos(u*Math.PI);
-    const newT=u===1?moving.to:moving.from+(moving.to-moving.from)*p;
-    if(auto && u===1) describe(nearest(moving.to));
-    pose(newT,u<1);
-    if(u===1){
-      moving=null;
-      if(auto) queueNext();
-    }
-  } else camera();
-  if(moving || Math.abs(offsetX-tiltX)+Math.abs(offsetY-tiltY)>.003)request();
-}
-function stopAuto(){
-  clearTimeout(timer);
-  auto=false;
-  label();
-}
-function go(i,guided=false){
-  i=clamp(i,last);
-  if(!guided){pausedAt=null;stopAuto()}
-  if(!guided || !climb.hasAttribute('data-show'))describe(i);
-  const target=stops[i].t, gap=Math.abs(target-t);
-  if(gap<.002 || reduced() || !visible || document.hidden){
-    moving=null;pose(target,false);
-    if(auto) {
-      if(active!==i)describe(i);
-      queueNext();
-    }
-    return;
+  const parallax=Math.abs(offsetX-tiltX)+Math.abs(offsetY-tiltY)>.003;
+  if(parallax){
+    const ease=1-Math.exp(-Math.min(50,now-previous)/155);
+    offsetX+=(tiltX-offsetX)*ease;
+    offsetY+=(tiltY-offsetY)*ease;
   }
-  prepare();
-  moving={from:t,to:target,began:performance.now(),duration:Math.min(5000,620+gap*(guided?5400:4000))};
+  previous=now;
+  if(moving && !paused) {
+    const leg=moving;
+    // The clock only runs while the hero is visible and playback is enabled.
+    if(leg.lastFrame!==null) leg.elapsed+=Math.max(0,now-leg.lastFrame);
+    leg.lastFrame=now;
+    if(progressTile)progressTile.style.setProperty('--progress',clamp(leg.elapsed/STEP_MS));
+    if(leg.elapsed>=leg.wait){
+      const u=clamp((leg.elapsed-leg.wait)/leg.duration);
+      const fraction=.5-.5*Math.cos(u*Math.PI);
+      const next=u===1?leg.to:leg.from+(leg.to-leg.from)*fraction;
+      if(u===1 && leg.guided)describe(leg.level);
+      pose(next,u<1);
+      if(u===1){
+        cancelLeg();
+        if(leg.guided && active<last)queueNext();
+        else label();
+      }
+    } else if(parallax)camera();
+  } else if(parallax)camera();
+  if((moving&&!paused) || parallax)request();
+}
+function cancelLeg(){
+  moving=null;
+  paused=false;
+  if(progressTile){
+    progressTile.style.removeProperty('--progress');
+    progressTile=null;
+  }
+}
+function beginLeg(level,guided){
+  const to=stops[level].t;
+  moving={level,guided,from:t,to,elapsed:0,lastFrame:null,
+    wait:guided?STEP_MS-WALK_MS:0,
+    duration:guided?WALK_MS:Math.min(5000,620+Math.abs(to-t)*4000)};
+  if(guided)progressTile=climb.querySelector('.stage-link[aria-pressed="true"]');
+  if(!blocked)prepare();
+  label();
   request();
 }
-function queueNext() {
-  clearTimeout(timer);
-  if(active===last || !auto) {stopAuto();return}
-  timer=setTimeout(()=>{ if(auto)go(active+1,true) },active===0?3000:4600);
+function queueNext(){
+  if(active<last && !reduced())beginLeg(active+1,true);
+  else label();
+}
+// Selecting a marker or dragging takes control from the automatic tour.
+function go(i){
+  cancelLeg();
+  resumeMotion=false;
+  i=clamp(i,last);
+  describe(i);
+  if(Math.abs(stops[i].t-t)<.002 || reduced() || blocked)pose(stops[i].t,false);
+  else beginLeg(i,false);
+}
+function replay(){
+  cancelLeg();
+  describe(0);
+  pose(0,false);
+  queueNext();
 }
 start.onclick=()=>{
-  if(auto){
-    pausedAt=moving ? nearest(moving.to) : active;
-    stopAuto();
-    moving=null;
-    pose(t,false);
+  if(moving?.guided){
+    paused=!paused;
+    moving.lastFrame=null;
+    label();
+    if(!paused)request();
     return;
   }
-  if(pausedAt!==null && !reduced()){
-    const destination=pausedAt;
-    pausedAt=null;auto=true;
-    label();go(destination,true);
-  } else if(!climb.hasAttribute('data-show')){
-    auto=!reduced();
-    prepare();
-    go(0,true);
-  } else if(active===last) {
-    go(0);
-    climb.removeAttribute('data-show');
-    copy.hidden=true;
-    showMilestones(t,false);
-    label();
-  } else go(active+1);
+  if(active===last)replay();
+  else if(reduced())go(active+1);
+  else {
+    // Finish any direct jump before continuing the guided climb.
+    cancelLeg();
+    pose(stops[active].t,false);
+    queueNext();
+  }
 };
 function keys(e){
   const value={ArrowUp:active+1,ArrowRight:active+1,ArrowDown:active-1,ArrowLeft:active-1,Home:0,End:last}[e.key];
@@ -190,7 +210,7 @@ for(const a of choices){
 hiker.onkeydown=keys;
 hiker.onpointerdown=e=>{
   if(!e.isPrimary || e.button!==0)return;
-  prepare();stopAuto();moving=null;
+  prepare();cancelLeg();label();
   const rect=hiker.getBoundingClientRect();
   held={id:e.pointerId,x:e.clientX,y:e.clientY,dx:rect.left+rect.width*.5-e.clientX,dy:rect.top+rect.height*.96-e.clientY,drag:false};
   hiker.setPointerCapture(e.pointerId);
@@ -223,28 +243,27 @@ climb.onpointermove=e=>{
 climb.onpointerleave=()=>{tiltX=tiltY=0;request()};
 document.addEventListener('motionchange',()=>{
   if(reduced()){
-    pausedAt=null;stopAuto();moving=null;
+    resumeMotion=!!moving?.guided && !paused;
+    cancelLeg();
     tiltX=tiltY=offsetX=offsetY=0;
     pose(stops[active].t,false);
-  }
+  } else if(resumeMotion && !held)queueNext();
+  label();
 });
 function visibility(){
-  const paused=!visible || document.hidden || climb.inert || !!$('dialog[open]');
-  climb.classList.toggle('rest',paused);
-  if(paused){
-    if(moving) {
-      if(auto)describe(nearest(moving.to));
-      pose(moving.to,false);
-      moving=null;
-    }
-    if(auto && active!==last) pausedAt=active;
-    stopAuto();
+  blocked=!visible || document.hidden || climb.inert || !!$('dialog[open]');
+  climb.classList.toggle('rest',blocked);
+  if(blocked){
+    if(moving)moving.lastFrame=null;
     cancelAnimationFrame(frame);
     frame=0;
-  } else request();
+  } else {
+    if(moving && !paused)prepare();
+    request();
+  }
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visibility()}).observe(climb);
 document.addEventListener('visibilitychange',visibility);
 const monitor=new MutationObserver(visibility);
 for(const el of [climb,...document.querySelectorAll('dialog')])monitor.observe(el,{attributes:true,attributeFilter:['inert','open']});
-pose(0,false);
+replay();

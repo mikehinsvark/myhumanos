@@ -1104,7 +1104,7 @@ body:has(dialog[open],.filming) .hios-study-btn-float{display:none}
 #start:hover{box-shadow:0 0 26px #127cff94,0 4px 12px #101ea534;transform:translateY(-2px)}
 .climb-actions [data-watch]:hover{color:var(--beam);transform:translateY(-1px)}
 .ascent[data-show] .ascent-copy{top:7.5%}
-.ascent[data-show] #headline{font-size:5.46cqw}
+.ascent[data-show] #headline{font-size:6.17cqw}
 .ascent[data-show] .subline{margin:1.05cqw 0 1.7cqw}
 .brief{margin-top:1.65cqw;border-left:3px solid var(--tone);padding:.88cqw 1.25cqw;background:linear-gradient(115deg,var(--info) 12%,color-mix(in srgb,var(--info) 66%,transparent));backdrop-filter:blur(12px);border-radius:0 1cqw 1cqw 0;width:37cqw;box-shadow:0 14px 32px #001b3b13;font:500 max(14px,1.17cqw)/1.42 var(--sans)}
 .brief .altitude{color:var(--tone);font-weight:700;font-size:max(11px,.89cqw);letter-spacing:.12em;text-transform:uppercase}
@@ -1189,14 +1189,14 @@ html.motion-off .ascent *,html.motion-off .ascent{animation:none!important;trans
   .ascent[data-show] .ascent-copy{padding-top:17px}
   .ascent[data-show] #headline{font-size:min(10.8cqw,52px)}
   .ascent[data-show] .perspective{margin-bottom:8px}
-  .ascent[data-show] .subline{display:none}
+  .ascent[data-show] .subline{font-size:clamp(13px,3.8cqw,18px);margin:9px auto 0;line-height:1.2}
   .ascent[data-show] .climb-actions{margin-top:12px}
-  .brief{min-height:127px;margin-top:12px}
+  .brief{min-height:133px;margin-top:12px}
   .climber::before{content:"";position:absolute;inset:-8px}
   .pin-4{margin-top:0}
 }
 @container (max-width:355px) {
-  .brief{min-height:145px}
+  .brief{min-height:166px}
 }
 @container (min-width:801px) and (max-width:930px) {
   .ascent[data-show] .brief{font-size:12.5px;padding-block:7px}
@@ -1270,4 +1270,17 @@ html.motion-off .ascent *,html.motion-off .ascent{animation:none!important;trans
   .pin-0{--across:14cqw;--above:-4cqw}
   .pin-2{--across:11cqw}
   .pin-4{--across:-22.7cqw;--above:1.7cqw}
+}
+
+/* Keep the controls still as the climb pauses, resumes or reaches the summit. */
+.climb-actions #start{min-width:10em;justify-content:center}
+.stage-link[aria-pressed=true]::after{
+  content:"";position:absolute;inset:auto 10% 4px;height:3px;
+  border-radius:4px;background:linear-gradient(90deg,var(--beam),#ffd777);
+  box-shadow:0 0 8px color-mix(in srgb,var(--beam) 60%,transparent);
+  transform-origin:left center;transform:scaleX(var(--progress,0));pointer-events:none
+}
+@container (max-width:800px){
+  .climb-actions #start{min-width:9.6em}
+  .stage-link[aria-pressed=true]::after{bottom:4px;height:2px}
 }

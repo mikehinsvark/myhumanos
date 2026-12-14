@@ -15,10 +15,10 @@
 <script>try{if(localStorage.getItem('myhumanos:theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <script>const photo=document.createElement('link');photo.rel='preload';photo.as='image';photo.href='/ascent/'+(document.documentElement.dataset.theme==='light'?'day':'alpenglow')+'.webp';document.head.append(photo)</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/build/guide.css?v=87c1ef0452">
-<script type="module" src="/build/common.js?v=87c1ef0452"></script>
-<script type="module" src="/build/films.js?v=87c1ef0452"></script>
-<script type="module" src="/build/climb.js?v=87c1ef0452"></script>
+<link rel="stylesheet" href="/build/guide.css?v=892c0216f6">
+<script type="module" src="/build/common.js?v=892c0216f6"></script>
+<script type="module" src="/build/films.js?v=892c0216f6"></script>
+<script type="module" src="/build/climb.js?v=892c0216f6"></script>
 </head>
 <body>
 <div id="root">
@@ -38,7 +38,7 @@
  </header>
  <main tabindex="-1" id="main" class="home"><section id="hero" aria-labelledby="headline">
   <div id="hios-feature-film">
-   <div class="ascent" id="ascent">
+   <div class="ascent" id="ascent" data-show="0">
     <div class="vista" aria-label="Interactive alpine trail" role="group">
      <div class="world">
       <div class="terrain"></div><div class="mist"></div>
@@ -71,12 +71,12 @@
      <h1 id="headline">Elevate Before<br>You <em>Evaluate.</em></h1>
      <p class="subline">A better view changes the questions you ask.</p>
      <div class="climb-actions">
-      <button type="button" id="start"><span>Start the climb</span> <b aria-hidden="true">↑</b></button>
+      <button type="button" id="start" aria-controls="ascent"><span>Pause climb</span> <b aria-hidden="true">Ⅱ</b></button>
       <button type="button" data-watch><i><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="m7 5 12 7-12 7z"/></svg></i><span>Watch the film</span> <small>·&nbsp; 1:34</small></button>
      </div>
-     <div class="brief" hidden aria-live="polite" aria-atomic="true"><div class="altitude"></div><h2></h2><p></p></div>
+     <div class="brief" aria-live="off" aria-atomic="true"><div class="altitude">Salesperson · Street level · 0 ft</div><h2>What does my customer need today?</h2><p>Listen for the problem they want to solve before you describe a product.</p></div>
     </div>
-    <p class="visually-hidden" id="trail-help">Drag the hiker, choose a point on the trail, or use the arrow keys. Elevations illustrate shifts in perspective.</p>
+    <p class="visually-hidden" id="trail-help">The guided climb stops at the summit. Pause or replay it with the climb button. Drag the hiker, choose a point on the trail, or use the arrow keys to take control. Elevations illustrate shifts in perspective.</p>
     <div class="waypoints" role="group" aria-label="Choose a perspective"><button class="stage-link" data-level="0" aria-pressed="true" aria-label="Level 01, Salesperson" style="--x:0%;--y:0%">
    <span class="mini" aria-hidden="true"></span><span class="level-name"><b>01</b>Salesperson</span></button><button class="stage-link" data-level="1" aria-pressed="false" aria-label="Level 02, Consultant" style="--x:50%;--y:0%">
    <span class="mini" aria-hidden="true"></span><span class="level-name"><b>02</b>Consultant</span></button><button class="stage-link" data-level="2" aria-pressed="false" aria-label="Level 03, Business Owner" style="--x:100%;--y:0%">
