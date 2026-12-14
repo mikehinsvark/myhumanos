@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 Disallow: /api/*
-Sitemap: https://humanintelligence.manus.space/sitemap.xml
+Sitemap: https://myhumanos.pro/sitemap.xml
