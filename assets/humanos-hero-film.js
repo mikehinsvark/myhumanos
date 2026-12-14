@@ -1,35 +1,18 @@
+/* Cinematic Human OS enhancement, independent of the legacy React bundle. */
 (() => {
-  const FEATURE_DESKTOP_SRC = "/manus-storage/humanos-bigger-picture-film.mp4";
-  const FEATURE_MOBILE_SRC = "/manus-storage/humanos-bigger-picture-film-mobile.mp4";
-  const FEATURE_POSTER_SRC = "/manus-storage/humanos-bigger-picture-poster.webp";
-  const ORIGINAL_DESKTOP_SRC = "/manus-storage/humanos-original-perspective-lift.mp4";
-  const ORIGINAL_MOBILE_SRC = "/manus-storage/humanos-original-perspective-lift-mobile.mp4";
-  const ORIGINAL_POSTER_SRC = "/manus-storage/humanos-original-perspective-lift-poster.webp";
-  const MOBILE_MEDIA = window.matchMedia("(max-width: 820px), (pointer: coarse)");
-
+  'use strict';
+  const FEATURE_DESKTOP_SRC = '/manus-storage/humanos-bigger-picture-film.mp4';
+  const FEATURE_MOBILE_SRC = '/manus-storage/humanos-bigger-picture-film-mobile.mp4';
+  const FEATURE_POSTER_SRC = '/assets/hero/humanos-cinematic-city.webp';
+  const ORIGINAL_DESKTOP_SRC = '/manus-storage/humanos-original-perspective-lift.mp4';
+  const ORIGINAL_MOBILE_SRC = '/manus-storage/humanos-original-perspective-lift-mobile.mp4';
+  const ORIGINAL_POSTER_SRC = '/manus-storage/humanos-original-perspective-lift-poster.webp';
+  const MOBILE_MEDIA = window.matchMedia('(max-width: 820px), (pointer: coarse)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const preferredSource = (desktop, mobile) => MOBILE_MEDIA.matches ? mobile : desktop;
-
-  function prepareInlineVideo(video) {
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-    video.setAttribute("x-webkit-airplay", "allow");
-    video.controls = true;
-  }
-
-  function requestPlayback(video, frame) {
-    prepareInlineVideo(video);
-    frame?.classList.add("is-playing");
-    document.body.classList.add("hios-video-active");
-    const playback = video.play();
-    if (playback && typeof playback.catch === "function") {
-      playback.catch(() => {
-        frame?.classList.remove("is-playing");
-        document.body.classList.remove("hios-video-active");
-        video.controls = true;
-      });
-    }
-    return playback;
-  }
+  const icon = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+  let mountedHero = null;
+  let stopCurrentFilm = null;
 
   function buildTakeawaySection(hero, playFeaturedFilm) {
     if (!hero || document.getElementById("film-takeaways")) return;
@@ -92,126 +75,189 @@
     });
   }
 
-  function addOriginalFilmButton(watchButton) {
-    if (!watchButton || document.getElementById("hiosOriginalFilmButton")) return;
 
-    const button = document.createElement("button");
-    button.id = "hiosOriginalFilmButton";
-    button.type = "button";
-    button.className = "hios-original-film-btn";
-    button.setAttribute("aria-label", "Play the original Human Intelligence OS explainer");
-    button.innerHTML = `
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path><path d="M4 4h16v16H4z"></path></svg>
-      <span>Original 60-Second Film</span>`;
 
-    watchButton.parentElement?.appendChild(button);
-    button.addEventListener("click", () => {
-      if (typeof window.hiosOpenOriginalExplainer === "function") {
-        window.hiosOpenOriginalExplainer();
-      } else {
-        document.getElementById("hiosFloatingExplainer")?.click();
-      }
+  function enhanceHeader() {
+    const header = document.querySelector('#root header');
+    if (!header) return;
+    header.classList.add('hios-cinematic-header');
+    const inner = header.firstElementChild;
+    const toggle = document.getElementById('humanosThemeToggle');
+    const menu = inner.querySelector('button[aria-label="Menu"]');
+    if (toggle && toggle.parentElement !== inner) inner.insertBefore(toggle, menu || null);
+    const status = document.getElementById('humanosThemeStatus');
+    if (status && status.parentElement !== header) header.appendChild(status);
+    header.querySelectorAll('img[src*="hios-logo_"]').forEach(image => {
+      image.src = '/assets/hero/humanos-brain-192.png';
+      image.alt = '';
     });
   }
 
   function buildHeroFilm() {
-    const currentImage = [...document.images].find((image) => image.src.includes("hero-head_"));
-    if (!currentImage) return false;
-
-    const currentVisual = currentImage.closest(".aspect-square");
-    if (!currentVisual || document.getElementById("hios-feature-film")) return true;
-
-    const selectedFeatureSource = preferredSource(FEATURE_DESKTOP_SRC, FEATURE_MOBILE_SRC);
-    const feature = document.createElement("div");
-    feature.id = "hios-feature-film";
-    feature.className = "bp-reveal";
-    feature.innerHTML = `
-      <div class="hios-feature-frame">
-        <div class="hios-feature-topbar">
-          <span class="hios-feature-status">Featured DBR Film</span>
-          <span class="hios-feature-duration">HD · 01:34</span>
-        </div>
-        <div class="hios-feature-media">
-          <video id="hiosHeroFilm" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata" poster="${FEATURE_POSTER_SRC}" src="${selectedFeatureSource}" aria-label="A Bigger Picture. A Brighter Future. Dreams Business Resources film">
-            Your browser does not support HTML video.
-          </video>
-          <button class="hios-feature-play" type="button" aria-label="Play A Bigger Picture. A Brighter Future"></button>
-        </div>
-        <div class="hios-feature-caption">
-          <div>
-            <strong>Perspective Intelligence</strong>
-            <span>Lift the view. See the system. Shape what comes next.</span>
+    const hero = document.getElementById('hero');
+    if (!hero || hero.querySelector('.hios-cinema')) return;
+    mountedHero = hero;
+    hero.classList.add('hios-cinematic-hero');
+    const filmSrc = preferredSource(FEATURE_DESKTOP_SRC, FEATURE_MOBILE_SRC);
+    const cinema = document.createElement('div');
+    cinema.className = 'hios-cinema';
+    cinema.innerHTML = `
+      <div class="hios-cinema-stage" id="hios-feature-film">
+        <img class="hios-cinema-poster" src="${FEATURE_POSTER_SRC}" alt="" width="1920" height="1080" fetchpriority="high">
+        <video class="hios-cinema-preview" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="hios-cinema-shade"></div>
+        <div class="hios-cinema-content">
+          <div class="hios-cinema-kicker">A field guide for the AI age</div>
+          <h1>The Human<br>Intelligence <span>Operating System</span></h1>
+          <p>What if your next breakthrough starts with a better view?</p>
+          <div class="hios-cinema-cta">
+            <button class="hios-watch-film" type="button" aria-label="Watch the 94-second film with sound">${icon('<path d="M6 3l16 9-16 9z"/>')}Watch the film</button>
+            <span class="hios-cinema-duration" aria-label="1 minute 34 seconds">01:34</span>
           </div>
-          <span class="hios-feature-caption-badge">DBR Original Film</span>
+          <div class="hios-cinema-error" role="status" hidden>Playback couldn’t start. Press play again or <a href="${filmSrc}" target="_blank" rel="noopener">open the film directly</a>.</div>
         </div>
+        <div class="hios-cinema-bottom">
+          <span class="hios-cinema-caption">Perspective changes everything</span>
+          <button class="hios-preview-toggle" type="button" aria-label="Pause the muted background preview" aria-pressed="false" hidden>Pause motion</button>
+        </div>
+        <video id="hiosHeroFilm" class="hios-film-player" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="none" poster="/manus-storage/humanos-bigger-picture-poster.webp" aria-label="A Bigger Picture. A Brighter Future. 94-second Dreams Business Resources film" tabindex="-1"></video>
+        <button class="hios-film-exit" type="button" hidden aria-label="Close the film and return to the overview">× &nbsp; Back to overview</button>
+      </div>
+      <div class="hios-cinema-resources" aria-label="Explore the Human Intelligence OS">
+        <a class="hios-resource" href="#big-idea">${icon('<path d="M12 6v15M12 6C8 3 4 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2z"/>')}<span>Read the guide</span><span aria-hidden="true">↗</span></a>
+        <a class="hios-resource" href="/manus-storage/Human_Intelligence_OS_Field_Guide_c2f623f6.pdf" download>${icon('<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>')}<span>Download the handout</span><span aria-hidden="true">↗</span></a>
+        <button class="hios-resource hios-original-action" type="button">${icon('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4"/>')}<span>Original 60-second film</span><span aria-hidden="true">↗</span></button>
       </div>`;
+    hero.appendChild(cinema);
+    const video = cinema.querySelector('#hiosHeroFilm');
+    const preview = cinema.querySelector('.hios-cinema-preview');
+    const previewToggle = cinema.querySelector('.hios-preview-toggle');
+    const watch = cinema.querySelector('.hios-watch-film');
+    const exit = cinema.querySelector('.hios-film-exit');
+    const error = cinema.querySelector('.hios-cinema-error');
+    const copy = cinema.querySelector('.hios-cinema-content');
+    let manualPause = false;
+    let heroVisible = true;
+    let returnFocus = watch;
+    const canPreview = () => !reducedMotion.matches && !navigator.connection?.saveData;
 
-    currentVisual.replaceWith(feature);
-
-    const frame = feature.querySelector(".hios-feature-frame");
-    const video = feature.querySelector("video");
-    const play = feature.querySelector(".hios-feature-play");
-    const hero = document.getElementById("hero");
-    prepareInlineVideo(video);
-
-    const playFilm = (shouldScroll = false) => {
-      // play() stays inside the actual click handler for strict iOS user-activation rules.
-      requestPlayback(video, frame);
-      if (shouldScroll) feature.scrollIntoView({ behavior: "smooth", block: "center" });
-    };
-
-    play.addEventListener("click", () => playFilm(false));
-    video.addEventListener("play", () => {
-      frame.classList.add("is-playing");
-      document.body.classList.add("hios-video-active");
-    });
-    video.addEventListener("pause", () => {
-      if (!Number.isFinite(video.duration) || video.currentTime < video.duration - .25) frame.classList.remove("is-playing");
-      document.body.classList.remove("hios-video-active");
-    });
-    video.addEventListener("ended", () => {
-      frame.classList.remove("is-playing");
-      document.body.classList.remove("hios-video-active");
-    });
-
-    const watchButton = [...document.querySelectorAll("a")].find((anchor) =>
-      anchor.textContent.trim().includes("WATCH THE VIDEO")
-    );
-    if (watchButton) {
-      watchButton.href = "#hios-feature-film";
-      watchButton.removeAttribute("target");
-      watchButton.removeAttribute("rel");
-      watchButton.addEventListener("click", (event) => {
-        event.preventDefault();
-        playFilm(true);
-      });
-      addOriginalFilmButton(watchButton);
+    function syncPreview() {
+      const shouldPlay = cinema.isConnected && (document.getElementById('hiosExplainerModal')?.hidden !== false) && canPreview() && heroVisible && !document.hidden && !manualPause && !cinema.classList.contains('is-playing');
+      if (!shouldPlay) { preview.pause(); return; }
+      if (!preview.getAttribute('src')) preview.src = '/assets/hero/humanos-preview.mp4';
+      preview.muted = true;
+      const result = preview.play();
+      if (result?.catch) result.catch(() => { previewToggle.hidden = true; });
     }
+    preview.addEventListener('playing', () => { previewToggle.hidden = false; });
+    preview.addEventListener('error', () => { previewToggle.hidden = true; });
+    previewToggle.addEventListener('click', () => {
+      manualPause = !manualPause;
+      previewToggle.textContent = manualPause ? 'Resume motion' : 'Pause motion';
+      previewToggle.setAttribute('aria-label', manualPause ? 'Resume the muted background preview' : 'Pause the muted background preview');
+      previewToggle.setAttribute('aria-pressed', String(manualPause));
+      syncPreview();
+    });
 
-    const modalVideo = document.getElementById("hiosExplainerVideo");
+    function showFilm() {
+      cinema.classList.add('is-playing');
+      copy.inert = true;
+      exit.hidden = false;
+      video.tabIndex = 0;
+      document.body.classList.add('hios-video-active');
+      preview.pause();
+    }
+    function closeFilm(restoreFocus = true) {
+      video.pause();
+      cinema.classList.remove('is-playing');
+      copy.inert = false;
+      exit.hidden = true;
+      video.tabIndex = -1;
+      document.body.classList.remove('hios-video-active');
+      syncPreview();
+      if (restoreFocus && returnFocus?.isConnected) returnFocus.focus({preventScroll: true});
+    }
+    stopCurrentFilm = () => closeFilm(false);
+    function playFilm(shouldScroll = false) {
+      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : watch;
+      error.hidden = true;
+      if (!video.getAttribute('src')) video.src = filmSrc;
+      if (video.ended) video.currentTime = 0;
+      video.muted = false;
+      video.volume = 1;
+      showFilm();
+      // Keep play() synchronous within the click event for iOS user activation.
+      const playback = video.play();
+      if (playback?.catch) playback.catch(() => { closeFilm(false); error.hidden = false; });
+      if (shouldScroll) hero.scrollIntoView({behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start'});
+      exit.focus({preventScroll: true});
+    }
+    watch.addEventListener('click', () => playFilm(false));
+    exit.addEventListener('click', () => closeFilm());
+    video.addEventListener('play', showFilm);
+    video.addEventListener('error', () => { closeFilm(false); error.hidden = false; });
+    video.addEventListener('ended', () => {
+      closeFilm(false);
+      const takeaways = document.getElementById('film-takeaways');
+      const title = document.getElementById('film-takeaways-title');
+      if (title) { title.tabIndex = -1; title.focus({preventScroll: true}); }
+      takeaways?.scrollIntoView({behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start'});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && cinema.classList.contains('is-playing')) closeFilm();
+    });
+    document.addEventListener('visibilitychange', syncPreview);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) previewToggle.hidden = true;
+      syncPreview();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        heroVisible = entries[0].isIntersecting;
+        document.body.classList.toggle('hios-at-hero', heroVisible);
+        syncPreview();
+        if (!heroVisible && !video.paused) video.pause();
+      }, {threshold: 0.1});
+      observer.observe(cinema);
+    }
+    cinema.querySelector('.hios-original-action').addEventListener('click', () => {
+      closeFilm(false);
+      preview.pause();
+      window.hiosOpenOriginalExplainer?.();
+    });
+    const modalVideo = document.getElementById('hiosExplainerVideo');
     if (modalVideo) {
-      prepareInlineVideo(modalVideo);
-      const selectedOriginalSource = preferredSource(ORIGINAL_DESKTOP_SRC, ORIGINAL_MOBILE_SRC);
-      if (!modalVideo.src.endsWith(selectedOriginalSource)) {
-        modalVideo.src = selectedOriginalSource;
-        modalVideo.poster = ORIGINAL_POSTER_SRC;
-        modalVideo.load();
-      }
+      const originalSrc = preferredSource(ORIGINAL_DESKTOP_SRC, ORIGINAL_MOBILE_SRC);
+      modalVideo.setAttribute('playsinline', '');
+      modalVideo.src = originalSrc;
+      modalVideo.poster = ORIGINAL_POSTER_SRC;
+      modalVideo.addEventListener('pause', syncPreview);
     }
-
     buildTakeawaySection(hero, playFilm);
-    return true;
+    syncPreview();
   }
 
-  let attempts = 0;
   function mount() {
-    if (buildHeroFilm()) return;
-    if (++attempts < 40) window.setTimeout(mount, 150);
+    enhanceHeader();
+    if (mountedHero && !mountedHero.isConnected) { stopCurrentFilm?.(); mountedHero = null; }
+    buildHeroFilm();
+    const hero = document.getElementById('hero');
+    const takeaways = document.getElementById('film-takeaways');
+    if (hero && takeaways && hero.nextElementSibling !== takeaways) hero.insertAdjacentElement('afterend', takeaways);
+    document.querySelectorAll('footer img[src*="hios-logo_"]').forEach(image => {
+      image.src = '/assets/hero/humanos-brain-192.png';
+    });
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount, { once: true });
-  } else {
+  function start() {
     mount();
+    let scheduled = false;
+    const root = document.getElementById('root');
+    if (root) new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; mount(); });
+    }).observe(root, {childList: true, subtree: true});
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
+  else start();
 })();
