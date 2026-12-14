@@ -2,7 +2,17 @@
 html[data-theme] { --humanos-theme-rail-height: 0px; scroll-padding-top: 92px; }
 html[data-theme] body { padding-top: 0; }
 .humanos-theme-rail, #hiosFloatingExplainer { display: none !important; }
-html[data-theme] #root { width: 100%; max-width: none; overflow: clip; border-inline: 0; }
+html[data-theme] #root {
+  width: min(1400px, calc(100% - 48px)); max-width: 1400px; margin-inline: auto;
+  overflow: clip; border-inline: 1px solid rgba(103,185,194,.20);
+}
+html[data-theme] body > [data-dbr-ecosystem] {
+  width: min(1400px, calc(100% - 48px)); max-width: 1400px; margin-inline: auto;
+  border-inline: 1px solid rgba(103,185,194,.20);
+}
+@media (max-width: 760px) {
+  html[data-theme] #root, html[data-theme] body > [data-dbr-ecosystem] { width: 100%; border-inline: 0; }
+}
 html[data-theme] #root header.hios-cinematic-header {
   top: 0; z-index: 9500; background: rgba(4,15,26,.96) !important;
   border-bottom: 1px solid rgba(103,185,194,.20) !important;

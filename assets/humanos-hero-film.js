@@ -144,7 +144,7 @@
     function syncPreview() {
       const shouldPlay = cinema.isConnected && (document.getElementById('hiosExplainerModal')?.hidden !== false) && canPreview() && heroVisible && !document.hidden && !manualPause && !cinema.classList.contains('is-playing');
       if (!shouldPlay) { preview.pause(); return; }
-      if (!preview.getAttribute('src')) preview.src = '/assets/hero/humanos-preview.mp4';
+      if (!preview.getAttribute('src')) preview.src = '/assets/hero/humanos-preview-from-10.mp4';
       preview.muted = true;
       const result = preview.play();
       if (result?.catch) result.catch(() => { previewToggle.hidden = true; });
