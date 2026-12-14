@@ -1203,3 +1203,71 @@ html.motion-off .ascent *,html.motion-off .ascent{animation:none!important;trans
   .ascent[data-show] .brief h2{font-size:16px}
   .ascent[data-show] .altitude{font-size:10px;letter-spacing:.08em}
 }
+
+/* The five illustrated milestones share the level rail's existing sprite. */
+.pin {
+  --diameter:7.55cqw;
+  --across:7.4cqw;
+  --above:-4cqw;
+}
+.pin-0{--across:8.8cqw;--above:-4.55cqw}
+.pin-1{--across:-7.45cqw;--above:-5cqw}
+.pin-3{--across:-7cqw;--above:-3.55cqw}
+.pin-4{--across:-8.4cqw;--above:.6cqw}
+.milestone{
+  position:absolute;display:grid;place-items:center;isolation:isolate;
+  width:var(--diameter);aspect-ratio:1;left:50%;top:50%;
+  pointer-events:none;visibility:hidden;opacity:0;
+  translate:-50% -50%;transform:scale(.28);
+  border-radius:50%;border:1px solid #fff7cb;
+  background:radial-gradient(ellipse at 40% 15%,#2861a3ea,#071f4af7 62%,#042343);
+  box-shadow:inset 0 2px 8px #84efff82,inset 0 -3px 7px #0197d578,
+    0 0 0 2px #ffd679,0 0 14px 3px #f9ba4877,0 5px 17px #00133280;
+  transition:left .46s ease,top .46s ease,transform .48s ease,opacity .2s,visibility .22s;
+}
+[data-theme=light] .milestone{
+  background:radial-gradient(ellipse at 42% 27%,white 0%,#eefafffa 53%,#addefb 100%);
+  box-shadow:inset 0 2px 9px white,inset 0 -3px 8px #47b8fd88,0 0 0 2px #ffbe3f,
+    0 0 15px 3px #fff1b9b8,0 6px 16px #07336b62;
+}
+.milestone .mini{display:block;width:92%;margin:0;filter:drop-shadow(0 3px 3px #01133548)}
+.pin[data-badge] .milestone{visibility:visible;opacity:1}
+.pin[data-badge=here] .milestone{
+  left:calc(50% + var(--across));top:calc(50% + var(--above));
+  transform:scale(1);transition:none;
+  animation:milestone-arrival .6s cubic-bezier(.16,.82,.27,1) both;
+}
+.pin[data-badge=here] .milestone::after{
+  content:"";position:absolute;inset:-4px;border:2px solid #fff4b7;border-radius:50%;
+  box-shadow:0 0 8px #ffd36b;opacity:0;animation:milestone-light .86s ease-out;
+}
+.pin[data-badge=passed] .milestone{transform:scale(.51);pointer-events:auto}
+.pin[data-badge=passed]:is(:hover,:focus-visible) .milestone{transform:scale(.66)}
+.pin-0[data-badge=passed] .milestone{left:calc(50% + 3.25cqw);top:calc(50% - 4.2cqw)}
+.ascent.rest .pin[data-badge] .milestone,
+.ascent.rest .pin[data-badge] .milestone::after{animation:none;transition:none}
+@keyframes milestone-arrival{
+  0%{opacity:0;transform:perspective(400px) translateY(12%) rotateY(-44deg) scale(.36)}
+  65%{opacity:1;transform:perspective(400px) translateY(-3%) rotateY(5deg) scale(1.07)}
+  100%{opacity:1;transform:perspective(400px) translateY(0) rotateY(0) scale(1)}
+}
+@keyframes milestone-light{
+  0%,15%{opacity:0;transform:scale(.72)}
+  38%{opacity:.93}
+  100%{opacity:0;transform:scale(1.42)}
+}
+@container (max-width:800px){
+  .pin{--diameter:min(16cqw,86px)}
+  .pin-0{--across:17cqw;--above:-3.4cqw}
+  .pin-1{--across:-14cqw;--above:-8cqw}
+  .pin-2{--across:13cqw;--above:-4.7cqw}
+  .pin-3{--across:-13.6cqw;--above:-5.5cqw}
+  .pin-4{--across:-21cqw;--above:.6cqw}
+  .pin-0[data-badge=passed] .milestone{left:50%;top:50%}
+  .pin[data-badge=passed] .milestone{transform:scale(.54)}
+}
+@container (min-width:540px) and (max-width:800px){
+  .pin-0{--across:14cqw;--above:-4cqw}
+  .pin-2{--across:11cqw}
+  .pin-4{--across:-22.7cqw;--above:1.7cqw}
+}

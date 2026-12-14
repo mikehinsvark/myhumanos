@@ -4,6 +4,7 @@ const climb=$('#ascent'), world=$('.world'), hiker=$('.climber'), path=$('#track
 const start=$('#start'), copy=$('.brief'), ink=$('#travelled');
 const choices=[...climb.querySelectorAll('[data-level]')];
 const stops=JSON.parse($('#levels').textContent);
+const markers=[...world.querySelectorAll('.pin')];
 const length=path.getTotalLength();
 const last=stops.length-1;
 const count=640;
@@ -28,7 +29,7 @@ let visible=true,auto=false,timer,pausedAt=null;
 const feet=s=>s.height.toLocaleString('en-US')+' ft';
 function prepare(){
   if(reduced()||loading) return;
-  loading=import('./mountaineer.js?v=f2f4ae6bac').then(m=>{rig=m.createWalker(hiker)}).catch(()=>{});
+  loading=import('./mountaineer.js?v=87c1ef0452').then(m=>{rig=m.createWalker(hiker)}).catch(()=>{});
 }
 function label(){
   const [word,arrow]=start.children;
@@ -50,6 +51,20 @@ function describe(i) {
   hiker.setAttribute('aria-valuetext',`Level ${i+1}, ${s.role}, ${feet(s)}`);
   label();
 }
+// The chosen destination may be ahead of the walker. Reveal artwork at the
+// actual trail position, including on the way back down or after a drag.
+function showMilestones(position, walking) {
+  const started=climb.hasAttribute('data-show');
+  markers.forEach((pin,i)=>{
+    const distance=position-stops[i].t;
+    const badge=!started ? '' :
+      !walking && Math.abs(distance)<.0001 ? 'here' :
+      distance>0 ? 'passed' : '';
+    if(badge) {
+      if(pin.dataset.badge!==badge) pin.dataset.badge=badge;
+    } else if(pin.hasAttribute('data-badge')) pin.removeAttribute('data-badge');
+  });
+}
 function camera(){
   const depth=reduced()?0:t*.065;
   world.style.transform=`translate3d(${offsetX*.3}%,${offsetY*.32}%,0) rotateX(${-offsetY*.49}deg) rotateY(${offsetX*.55}deg) scale(${1.015+depth})`;
@@ -66,6 +81,7 @@ function pose(next,walk) {
   hiker.style.top=point.y/8.87+'%';
   hiker.style.width=size/17.74+'%';
   ink.style.strokeDashoffset=1-t;
+  showMilestones(t,walk);
   if(rig && walk && !reduced()){
     const direction=moving?Math.sign(moving.to-moving.from):Math.sign(delta)||1;
     const dx=points[Math.min(count,Math.round(t*count)+8)].x-points[Math.max(0,Math.round(t*count)-8)].x;
@@ -89,8 +105,7 @@ function tick(now){
     const u=clamp((now-moving.began)/moving.duration);
     const p=.5-.5*Math.cos(u*Math.PI);
     const newT=u===1?moving.to:moving.from+(moving.to-moving.from)*p;
-    const cross=nearest(newT);
-    if(auto && cross!==active) describe(cross);
+    if(auto && u===1) describe(nearest(moving.to));
     pose(newT,u<1);
     if(u===1){
       moving=null;
@@ -109,9 +124,12 @@ function go(i,guided=false){
   if(!guided){pausedAt=null;stopAuto()}
   if(!guided || !climb.hasAttribute('data-show'))describe(i);
   const target=stops[i].t, gap=Math.abs(target-t);
-  if(gap<.002 || reduced()){
+  if(gap<.002 || reduced() || !visible || document.hidden){
     moving=null;pose(target,false);
-    if(auto)queueNext();
+    if(auto) {
+      if(active!==i)describe(i);
+      queueNext();
+    }
     return;
   }
   prepare();
@@ -143,6 +161,7 @@ start.onclick=()=>{
     go(0);
     climb.removeAttribute('data-show');
     copy.hidden=true;
+    showMilestones(t,false);
     label();
   } else go(active+1);
 };
@@ -218,6 +237,7 @@ function visibility(){
       pose(moving.to,false);
       moving=null;
     }
+    if(auto && active!==last) pausedAt=active;
     stopAuto();
     cancelAnimationFrame(frame);
     frame=0;
