@@ -1284,3 +1284,188 @@ html.motion-off .ascent *,html.motion-off .ascent{animation:none!important;trans
   .climb-actions #start{min-width:9.6em}
   .stage-link[aria-pressed=true]::after{bottom:4px;height:2px}
 }
+
+/* The preview lines up with the chapter headers directly below it. */
+#infographic {
+  max-width:1080px;
+  margin:clamp(22px,3vw,38px) auto 24px;
+  padding-inline:20px;
+  container-type:inline-size;
+}
+.altitude-preview {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  align-content:center;
+  grid-template-columns:minmax(0,1fr) 36%;
+  align-items:center;
+  padding:24px clamp(24px,5cqw,56px);
+  border:1px solid #2a779d;
+  border-radius:22px;
+  color:#f7fcff;
+  background:radial-gradient(ellipse at 81% 95%,#005c8b 0,transparent 47%),
+             radial-gradient(ellipse at 74% 0%,#103874 0,transparent 48%),
+             linear-gradient(115deg,#04132f,#061d39 70%,#011129);
+  box-shadow:0 10px 26px #02163520,inset 0 1px 0 #74dfff33;
+  transition:box-shadow .25s,border-color .25s;
+  cursor:zoom-in;
+  text-decoration:none;
+}
+.altitude-preview::before {
+  content:"";
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(#4fdfff1c 1px,transparent 1px) center/32px 32px,
+             linear-gradient(90deg,#4fdfff1c 1px,transparent 1px) center/32px 32px;
+  mask-image:linear-gradient(90deg,transparent 33%,#000);
+}
+.altitude-kicker {
+  display:flex;align-items:center;gap:.65em;
+  color:#ffd584;
+  font:700 clamp(11px,1.32cqw,14px)/1.4 var(--display);
+  text-transform:uppercase;
+  letter-spacing:.11em;
+}
+.altitude-kicker svg {flex:none;width:1.75em;height:auto}
+#altitude-title {
+  margin:.32em 0 .25em;
+  font:700 clamp(30px,4.1cqw,46px)/1.08 var(--display);
+  letter-spacing:-.045em;
+  color:#fff;
+}
+#altitude-title em {color:#3ef8ed;white-space:nowrap;font-style:normal}
+.altitude-preview p {
+  max-width:46ch;text-wrap:pretty;
+  color:#d3e5f9;
+  font:500 clamp(15px,1.75cqw,18px)/1.5 var(--sans);
+}
+#altitude-action {
+  margin-top:1.5em;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:46px;
+  padding:10px 19px;
+  border-radius:12px;
+  font:800 15px/1.4 var(--sans);
+  color:#031b39;
+  background:linear-gradient(110deg,#55ffe4,#37dfff);
+  box-shadow:0 4px 24px #00ece533;
+}
+#altitude-action svg {width:19px;height:19px}
+.altitude-art {
+  position:relative;
+  justify-self:center;
+  width:min(85%,230px);
+  border-radius:11px;
+  box-shadow:0 0 0 1px #8ffaff9c,0 12px 30px #000b29ad,0 0 44px #00ebe850;
+}
+.altitude-art img {display:block;width:100%;height:auto;border-radius:inherit}
+.altitude-art::before,.altitude-art::after {
+  content:"";
+  position:absolute;
+  inset:25% -63%;
+  border:1px solid #6aeaff80;
+  border-radius:50%;
+  transform:rotate(-25deg);
+  z-index:-1;
+  background:radial-gradient(circle at 2% 36%,#fff 1px,#6bffff 2px,transparent 6px);
+  box-shadow:0 0 16px #00edff1a;
+}
+.altitude-art::after {
+  transform:rotate(-40deg);
+  border-color:#ffd57b59;
+  background:radial-gradient(circle at 99% 42%,#fff 1px,#ffca5f 2px,transparent 7px);
+}
+.altitude-preview:is(:hover,:focus-visible) {
+  box-shadow:0 12px 35px #05225a35,0 0 26px #00e7f844,inset 0 0 0 1px #25f7ea;
+  border-color:#00d9e5;
+}
+.altitude-preview:is(:hover,:focus-visible) #altitude-action {box-shadow:0 0 23px #39fff987}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  html:not(.motion-off) .altitude-art {transition:transform .28s}
+  html:not(.motion-off) .altitude-preview:is(:hover,:focus-visible) .altitude-art {transform:scale(1.035)}
+}
+@container (max-width:620px) {
+  .altitude-preview {
+    grid-template-columns:1fr;grid-template-rows:auto;
+    padding:22px 16px 24px;justify-items:center;text-align:center;
+  }
+  .altitude-copy {display:contents}
+  .altitude-kicker {justify-content:center;font-size:10px;letter-spacing:.085em}
+  .altitude-kicker svg {display:none}
+  #altitude-title {font-size:clamp(26px,7cqw,32px);max-width:14ch;margin:.4em 0 .7em}
+  .altitude-preview p {display:none}
+  .altitude-art {grid-column:1;grid-row:3;width:min(72%,204px)}
+  #altitude-action {justify-self:center;margin-top:20px}
+}
+
+/* Native modal and scrolling, with the controls always outside the zoom area. */
+#altitude-viewer {
+  width:min(1180px,96vw);
+  max-width:none;
+  height:95vh;height:95dvh;
+  max-height:none;
+  border:1px solid #397798;
+  border-radius:16px;
+  background:#010b1c;
+  color:#eefbff;
+  overflow:hidden;
+  box-shadow:0 18px 90px #0008;
+}
+#altitude-viewer[open] {display:flex;flex-direction:column}
+.altitude-tools,#altitude-zoom {display:flex;align-items:center;gap:6px}
+.altitude-tools {
+  flex:none;
+  padding:8px 12px;
+  border-bottom:1px solid #224063;
+  background:#061c37;
+  font:700 15px/1.2 var(--sans);
+}
+.altitude-tools strong {margin:0 auto 0 7px;font:700 19px/1.2 var(--display);letter-spacing:-.02em}
+.altitude-tools button {
+  display:grid;place-items:center;
+  min-width:44px;
+  height:44px;
+  padding-inline:9px;
+  border:1px solid #28516e;
+  background:#102e4b;
+  border-radius:10px;
+}
+.altitude-tools button:disabled {opacity:.5;cursor:default}
+.altitude-tools button:enabled:hover {background:#195071}
+.altitude-tools [data-dismiss] {background:#50efe7;color:#03203d;border-color:transparent;margin-left:7px}
+.altitude-tools [data-dismiss]:hover:enabled {background:#a5fff6}
+#altitude-mode {min-width:104px;color:#70fff4}
+#altitude-stage,#altitude-text {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#altitude-stage {display:flex}
+#altitude-stage button {
+  display:block;flex:none;margin:auto;cursor:zoom-in;touch-action:auto;
+  width:100%;max-width:none;translate:none;
+}
+#altitude-stage button:focus-visible {outline-offset:-4px}
+#altitude-stage button.enlarged {cursor:zoom-out;user-select:none}
+#altitude-stage button.panning {cursor:grabbing}
+#altitude-stage img {width:100%;height:auto;max-width:none;display:block}
+#altitude-text {
+  color:#e0eefe;
+  font:400 clamp(17px,1.6vw,21px)/1.55 var(--sans);
+  padding:26px max(22px,calc((100% - 65ch)/2)) 48px;
+}
+#altitude-text:focus-visible {outline-offset:-3px}
+#altitude-text h2 {font:700 1.65em/1.15 var(--display);color:#56fff5}
+#altitude-text h3 {margin-top:1.4em;font:700 1.14em/1.3 var(--display);color:#ffda8f}
+#altitude-text :is(p,li) {margin-top:.7em}
+#altitude-text ol {list-style:decimal-leading-zero}
+#altitude-text ul {list-style:disc}
+#altitude-text :is(ul,ol) {padding-left:1.8em}
+#altitude-text li::marker {color:#50ede7}
+#altitude-text b {display:block;color:white}
+@media (max-width:740px), (max-height:510px) {
+  #altitude-viewer {width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}
+  .altitude-tools {padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));font-size:14px}
+  .altitude-tools strong {display:none}
+  .altitude-tools [data-dismiss] {margin-left:auto}
+  #altitude-mode {min-width:86px}
+  #altitude-zoom,.altitude-tools {gap:4px}
+}

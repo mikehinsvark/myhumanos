@@ -32,7 +32,7 @@ let progressTile=null;
 const feet=s=>s.height.toLocaleString('en-US')+' ft';
 function prepare(){
   if(reduced()||loading) return;
-  loading=import('./mountaineer.js?v=892c0216f6').then(m=>{rig=m.createWalker(hiker)}).catch(()=>{});
+  loading=import('./mountaineer.js?v=661084303c').then(m=>{rig=m.createWalker(hiker)}).catch(()=>{});
 }
 function label(){
   const guided=!!moving?.guided;
